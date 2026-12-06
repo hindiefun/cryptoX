@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CryptoX</title>
+<style>
+:root{--bg:#0b0e11;--card:#181a20;--in:#2b3139;--tx:#eaecef;--mut:#848e9c;--up:#0ecb81;--dn:#f6465d;--ac:#fcd535;--ln:#222730;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--card:#f5f5f5;--in:#eaecef;--tx:#1e2329;--mut:#707a8a;--ln:#eaecef;color-scheme:light}}
+:root[data-theme="light"]{--bg:#fff;--card:#f5f5f5;--in:#eaecef;--tx:#1e2329;--mut:#707a8a;--ln:#eaecef;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);overscroll-behavior:none}
+body{margin:0 auto;color:var(--tx);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:560px;padding:0 12px 84px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.top b{font-size:20px;color:var(--ac)}
+.mut,.s{color:var(--mut);font-size:12px}.up{color:var(--up)}.dn{color:var(--dn)}.tx{color:var(--tx);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.li{padding:11px 0;border-bottom:1px solid var(--ln)}
+.pill{display:inline-block;min-width:76px;text-align:center;padding:8px 0;border-radius:4px;color:#fff;font-weight:600;font-size:14px}
+.pill.up{background:var(--up)}.pill.dn{background:var(--dn)}
+.ic{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+button{font:inherit;border:0;border-radius:4px;padding:8px 10px;background:var(--in);color:var(--tx)}
+.tf{display:flex;gap:2px;align-items:center;margin:8px 0;overflow-x:auto}.tf button{background:transparent;color:var(--mut);padding:6px 9px;font-size:13px;white-space:nowrap}.tf button.on{color:var(--ac)}
+.tb{border-bottom:1px solid var(--ln);margin-top:14px}.tb button{background:transparent;color:var(--mut);border-radius:0;padding:9px 12px 9px 0;font-weight:600}.tb button.on{color:var(--tx);box-shadow:inset 0 -2px var(--ac)}
+input,select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:4px;border:0;background:var(--in);color:var(--tx);margin:4px 0}
+select.pair{font-size:20px;font-weight:700;background:transparent;width:auto;padding:4px 0}
+.big{font-size:28px;font-weight:700}
+.sd{display:grid;grid-template-columns:1fr 1fr;margin-bottom:6px;background:var(--in);border-radius:4px}.sd button{padding:9px;font-weight:600;background:transparent;color:var(--mut)}
+.sd .b.on{background:var(--up);color:#fff}.sd .s2.on{background:var(--dn);color:#fff}
+.fl{display:flex;align-items:center;background:var(--in);border-radius:4px;margin:4px 0}.fl input{margin:0;background:transparent;text-align:center;flex:1;min-width:0}.fl button{background:transparent;font-size:18px;padding:6px 12px}.fl span{color:var(--mut);font-size:12px;padding-right:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.g4 button{padding:6px 0;font-size:12px;color:var(--mut)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.g5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.go{width:100%;padding:12px;font-weight:700;color:#fff;margin-top:6px}.go.b{background:var(--up)}.go.s2{background:var(--dn)}.ac{background:var(--ac);color:#000;width:100%;font-weight:700;padding:12px}
+.cols{display:grid;grid-template-columns:57% 1fr;gap:12px;margin-top:8px}
+.ob{font-size:12px;padding:2px 0;font-variant-numeric:tabular-nums}.ob span:last-child{color:var(--tx)}.obm{font-size:17px;font-weight:700;padding:6px 0}
+.oc{padding:12px 0;border-bottom:1px solid var(--ln)}.tag{font-size:11px;padding:1px 5px;border-radius:3px;background:var(--in)}
+.card{background:var(--card);border-radius:8px;padding:14px;margin-bottom:12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:6px 0 calc(env(safe-area-inset-bottom,0px) + 6px);z-index:5}
+nav button{flex:1;background:transparent;color:var(--mut);font-size:12px;padding:8px}nav button.on{color:var(--ac)}
+#msg{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);text-align:center;z-index:9;pointer-events:none}
+#msg span{background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:4px}#msg span.e{background:var(--dn);color:#fff}
+#chart{width:100%;height:270px;touch-action:none;cursor:grab}
+</style></head><body>
+<div id="app"></div><nav id="nav"></nav><div id="msg"></div>
+<script>
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+/*ENGINE*/
+const FEE=0.001,EPS=1e-7,r8=x=>Math.round(x*1e8)/1e8;
+let P={};
+const newS=()=>({v:2,cash:100,hold:{},cost:{},orders:[],hist:[],refills:0,seq:1,rate:80});
+let S=newS();
+const lockU=()=>S.orders.reduce((a,o)=>o.side=='b'?a+o.qty*o.price:a,0);
+const lockC=c=>S.orders.reduce((a,o)=>o.side=='s'&&o.coin==c?a+o.qty:a,0);
+const availU=()=>Math.max(0,S.cash-lockU()),availC=c=>Math.max(0,(S.hold[c]||0)-lockC(c));
+const eq=()=>S.cash+Object.keys(S.hold).reduce((a,c)=>a+S.hold[c]*P[c].p,0);
+function save(){try{localStorage.setItem('cx2',JSON.stringify(S))}catch(e){}}
+function fill(o,price,type){const c=o.coin,qty=o.qty,tot=qty*price;let pnl,fee,fa;
+if(o.side=='b'){S.cash-=tot;S.hold[c]=r8((S.hold[c]||0)+qty*(1-FEE));S.cost[c]=(S.cost[c]||0)+tot;fee=qty*FEE;fa=c}
+else{const h=S.hold[c],cs=S.cost[c]*qty/h;fee=tot*FEE;S.hold[c]=r8(h-qty);S.cost[c]-=cs;S.cash+=tot-fee;pnl=tot-fee-cs;fa='USDT'}
+if((S.hold[c]||0)<1e-9){S.hold[c]=0;S.cost[c]=0}if(Math.abs(S.cash)<1e-9)S.cash=0;
+S.hist.unshift({t:Date.now(),coin:c,side:o.side,type,price,qty,tot,fee,fa,pnl});if(S.hist.length>300)S.hist.pop()}
+function place(x){const m=P[x.coin].p,qty=r8(x.qty);
+if(!(qty>0))return{e:'Введите количество'};
+const pr=x.type=='market'?m:x.price;if(!(pr>0))return{e:'Введите цену'};
+if(qty*pr<1-1e-9)return{e:'Минимальная сумма ордера — 1 USDT'};
+if(x.type=='stop'){if(!(x.stop>0))return{e:'Введите стоп-цену'};if(x.side=='b'?x.stop<=m:x.stop>=m)return{e:x.side=='b'?'Стоп-цена должна быть выше рыночной':'Стоп-цена должна быть ниже рыночной'}}
+if(x.side=='b'){if(qty*pr>availU()+EPS)return{e:'Недостаточно USDT'}}else if(qty>availC(x.coin)+EPS)return{e:'Недостаточно '+x.coin};
+const o={id:S.seq++,t:Date.now(),coin:x.coin,side:x.side,type:x.type,qty,price:pr,stop:x.stop||0,trig:false};
+if(x.type=='market'){fill(o,m,'market');save();return{m:'Ордер исполнен'}}
+S.orders.push(o);match();save();return{m:S.orders.includes(o)?'Ордер размещён':'Ордер исполнен'}}
+function match(){const done=[];for(const o of S.orders.slice()){const p=P[o.coin].p;
+if(o.type=='stop'&&!o.trig){if(o.side=='b'?p>=o.stop:p<=o.stop)o.trig=true;else continue}
+if(o.side=='b'?p<=o.price:p>=o.price){S.orders.splice(S.orders.indexOf(o),1);fill(o,o.side=='b'?Math.min(o.price,p):Math.max(o.price,p),o.type);done.push(o)}}
+if(done.length)save();return done}
+function cancel(id){S.orders=S.orders.filter(o=>o.id!=id);save()}
+function deposit(){if(S.cash>=1)return false;S.cash+=50;S.refills++;save();return true}
+/*END*/
+const C=[['BTC','Bitcoin',90000,'#f7931a',2,5],['ETH','Ethereum',3000,'#627eea',2,4],['BNB','BNB',800,'#f0b90b',2,3],['SOL','Solana',130,'#9945ff',2,3],['XRP','XRP',2,'#346aa9',4,1],['DOGE','Dogecoin',0.15,'#c2a633',5,0],['ADA','Cardano',0.5,'#0033ad',4,0],['TON','Toncoin',2,'#0098ea',3,2]];
+const IV={'1м':['1m',6e4],'15м':['15m',9e5],'1ч':['1h',36e5],'4ч':['4h',144e5],'1Д':['1d',864e5]},TN={limit:'Лимит',market:'Рынок',stop:'Стоп-лимит'};
+const $=id=>document.getElementById(id),cc=s=>C.find(x=>x[0]==s);
+const nf=(x,d=2)=>x.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pfs=(x,s)=>nf(x,cc(s)[4]),cl=x=>x>=0?'up':'dn',pc=x=>(x>=0?'+':'')+nf(x)+'%',fix=(x,d)=>(+x).toFixed(d);
+const flq=x=>{const m=Math.pow(10,cc(sel)[5]);return Math.floor(x*m+1e-9)/m};
+const fv=x=>x>=1e9?nf(x/1e9)+'B':x>=1e6?nf(x/1e6)+'M':nf(x,0);
+const g=id=>parseFloat($(id).value)||0;
+C.forEach((c,i)=>P[c[0]]={p:c[2],o:c[2],ch:0,hi:c[2]*1.02,lo:c[2]*.98,vb:0,vq:[2e9,1e9,3e8,6e8,4e8,2e8,1e8,8e7][i]});
+const MAP={bitcoin:'BTC',ethereum:'ETH',binancecoin:'BNB',solana:'SOL',ripple:'XRP',dogecoin:'DOGE',cardano:'ADA','the-open-network':'TON'};
+function load(){try{const j=JSON.parse(localStorage.getItem('cx2'));if(j&&j.v==2&&isFinite(j.cash)&&Array.isArray(j.orders)&&Array.isArray(j.hist))return j;
+const o=JSON.parse(localStorage.getItem('cx1'));if(o&&isFinite(o.cash)){const s=newS();s.cash=o.cash;s.refills=o.refills||0;
+Object.keys(o.hold||{}).forEach(k=>{if(MAP[k]&&o.hold[k]>0){s.hold[MAP[k]]=o.hold[k];s.cost[MAP[k]]=o.cost[k]||0}});
+s.hist=(o.hist||[]).filter(h=>MAP[h.id]).map(h=>({t:h.t,coin:MAP[h.id],side:h.s=='Покупка'?'b':'s',type:'market',price:h.p,qty:h.q,tot:h.u,fee:h.u*FEE,fa:'USDT',pnl:h.pnl}));return s}}catch(e){}return null}
+S=load()||S;
+let live=false,wasLive=false,base=null,v='m',sel='BTC',iv='15м',ct='c',side='b',ot='limit',flt='all',q='',vis=70,off=0,cur=null,tab='o',onlyP=true,K={},OB=null,busy=0,n=0;
+const BASES=['https://data-api.binance.vision','https://api.binance.com'];
+async function jget(path){for(const b of(base?[base]:BASES)){try{const r=await fetch(b+path);if(r.ok){base=b;return await r.json()}}catch(e){}}base=null;return null}
+async function pull(){const d=await jget('/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(C.map(c=>c[0]+'USDT').concat('USDTRUB'))));
+if(!Array.isArray(d)){live=false;return}
+d.forEach(x=>{if(x.symbol=='USDTRUB'){S.rate=+x.lastPrice;return}const c=C.find(k=>k[0]+'USDT'==x.symbol);if(c)Object.assign(P[c[0]],{p:+x.lastPrice,ch:+x.priceChangePercent,hi:+x.highPrice,lo:+x.lowPrice,vb:+x.volume,vq:+x.quoteVolume})});live=true}
+function demoTick(){C.forEach(c=>{const x=P[c[0]];x.p*=1+(Math.random()-.5)*0.004;x.ch=(x.p/x.o-1)*100;x.hi=Math.max(x.hi,x.p);x.lo=Math.min(x.lo,x.p)})}
+function gen(id,i){const ms=IV[i][1],vol=Math.min(.03,.0012*Math.sqrt(ms/6e4)),a=[];let c=P[id].p;const t=Math.floor(Date.now()/ms)*ms;
+for(let j=0;j<300;j++){const o=c/(1+(Math.random()-.5)*2*vol);a.unshift({t:t-j*ms,o,h:Math.max(o,c)*(1+Math.random()*vol/2),l:Math.min(o,c)*(1-Math.random()*vol/2),c,v:10+Math.random()*90});c=o}a.syn=true;return a}
+const ks=()=>{const k=iv+sel;if(!K[k])K[k]=gen(sel,iv);return K[k]};
+const kmap=x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]});
+async function loadK(){if(live){const d=await jget('/api/v3/klines?symbol='+sel+'USDT&interval='+IV[iv][0]+'&limit=300');if(Array.isArray(d)&&d.length)K[iv+sel]=d.map(kmap)}cur=null;redraw()}
+async function tickK(){const a=ks(),p=P[sel].p;
+if(live&&!a.syn){const d=await jget('/api/v3/klines?symbol='+sel+'USDT&interval='+IV[iv][0]+'&limit=2');if(Array.isArray(d))d.forEach(x=>{const c=kmap(x),l=a[a.length-1];if(c.t==l.t)a[a.length-1]=c;else if(c.t>l.t)a.push(c)})}
+else{const l=a[a.length-1],ms=IV[iv][1];if(Date.now()>=l.t+ms)a.push({t:l.t+ms,o:l.c,h:p,l:p,c:p,v:1});else{l.c=p;l.h=Math.max(l.h,p);l.l=Math.min(l.l,p);l.v+=Math.random()}}
+if(live){const d=await jget('/api/v3/depth?symbol='+sel+'USDT&limit=7');OB=d&&d.asks?{s:sel,a:d.asks.map(x=>[+x[0],+x[1]]),b:d.bids.map(x=>[+x[0],+x[1]])}:null}else OB=null}
+function view(){const a=ks(),m=a.length;vis=Math.min(Math.max(vis,15),m);off=Math.min(Math.max(off,0),m-vis);return{a,m,s:m-off-vis,e:m-off}}
+const p2=x=>String(x).padStart(2,'0'),ft=t=>{const d=new Date(t);return iv=='1Д'?p2(d.getDate())+'.'+p2(d.getMonth()+1):p2(d.getHours())+':'+p2(d.getMinutes())};
+function chart(w){const V=view(),b=V.a.slice(V.s,V.e),H=270,pr=52,pw=w-pr,hp=184,vt=hp+6,vh=50,d=cc(sel)[4],
+mn0=Math.min(...b.map(k=>k.l)),mx0=Math.max(...b.map(k=>k.h)),pad=(mx0-mn0)*.1||1,mn=mn0-pad,mx=mx0+pad,y=p=>8+(mx-p)/(mx-mn)*(hp-16),bw=pw/vis,X=i=>i*bw+bw/2,vm=Math.max(...b.map(k=>k.v||0))||1;
+let s='<svg width="'+w+'" height="'+H+'">';
+for(let i=0;i<5;i++){const p=mn+(mx-mn)*i/4;s+='<line x1="0" x2="'+pw+'" y1="'+y(p)+'" y2="'+y(p)+'" stroke="var(--ln)"/><text x="'+(pw+4)+'" y="'+(y(p)+4)+'" fill="var(--mut)" font-size="10">'+nf(p,d)+'</text>'}
+b.forEach((k,i)=>{const col=k.c>=k.o?'var(--up)':'var(--dn)';
+if(ct=='c')s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+y(k.h)+'" y2="'+y(k.l)+'" stroke="'+col+'"/><rect x="'+(X(i)-bw*.35)+'" y="'+y(Math.max(k.o,k.c))+'" width="'+bw*.7+'" height="'+Math.max(1,Math.abs(y(k.o)-y(k.c)))+'" fill="'+col+'"/>';
+const vv=(k.v||0)/vm*vh;s+='<rect x="'+(X(i)-bw*.35)+'" y="'+(vt+vh-vv)+'" width="'+bw*.7+'" height="'+vv+'" fill="'+col+'" opacity=".45"/>'});
+if(ct=='l')s+='<polyline fill="none" stroke="var(--ac)" stroke-width="1.5" points="'+b.map((k,i)=>X(i)+','+y(k.c)).join(' ')+'"/>';
+else[[7,'#f0b90b'],[25,'#e056fd'],[99,'#7b68ee']].forEach(([m,col])=>{const pts=[];for(let i=V.s;i<V.e;i++)if(i>=m-1){let u=0;for(let j=i-m+1;j<=i;j++)u+=V.a[j].c;pts.push(X(i-V.s)+','+y(u/m))}
+if(pts.length>1)s+='<polyline fill="none" stroke="'+col+'" stroke-width="1" points="'+pts.join(' ')+'"/>'});
+for(let k=0;k<4;k++){const i=Math.floor((k+.5)*vis/4);if(b[i])s+='<text x="'+X(i)+'" y="'+(H-2)+'" fill="var(--mut)" font-size="10" text-anchor="middle">'+ft(b[i].t)+'</text>'}
+const L=V.a[V.m-1];
+if(off==0){const col=L.c>=L.o?'var(--up)':'var(--dn)';s+='<line x1="0" x2="'+pw+'" y1="'+y(L.c)+'" y2="'+y(L.c)+'" stroke="'+col+'" stroke-dasharray="3"/><rect x="'+pw+'" y="'+(y(L.c)-8)+'" width="'+pr+'" height="16" fill="'+col+'"/><text x="'+(pw+3)+'" y="'+(y(L.c)+4)+'" fill="#fff" font-size="10">'+nf(L.c,d)+'</text>'}
+if(cur!=null&&cur>=V.s&&cur<V.e){const k=V.a[cur],i=cur-V.s;s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="0" y2="'+hp+'" stroke="var(--mut)" stroke-dasharray="3"/><text x="2" y="10" fill="var(--mut)" font-size="9.5">'+ft(k.t)+' O '+nf(k.o,d)+' H '+nf(k.h,d)+' L '+nf(k.l,d)+' C '+nf(k.c,d)+'</text>'}
+return s+'</svg>'}
+function redraw(){const el=$('chart');if(el)el.innerHTML=chart(el.clientWidth||340)}
+function bindChart(){const el=$('chart');if(!el)return;let pts={},lastd=null,moved=0;
+el.onpointerdown=e=>{try{el.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]={x:e.clientX};if(Object.keys(pts).length==1)moved=0;lastd=null};
+el.onpointermove=e=>{const p=pts[e.pointerId];if(!p)return;const ids=Object.keys(pts);
+if(ids.length==2){const o=pts[ids.find(i=>i!=e.pointerId)],d=Math.abs(e.clientX-o.x);if(lastd&&d>5)vis*=lastd/d;lastd=d;p.x=e.clientX;moved=99}
+else{const dx=e.clientX-p.x;off+=dx/((el.clientWidth-52)/vis);p.x=e.clientX;moved+=Math.abs(dx)}redraw()};
+const up=e=>{const was=Object.keys(pts).length;if(!pts[e.pointerId])return;delete pts[e.pointerId];lastd=null;
+if(was==1&&moved<6){const V=view(),i=V.s+Math.floor((e.clientX-el.getBoundingClientRect().left)/((el.clientWidth-52)/vis));cur=cur===i?null:i;redraw()}};
+el.onpointerup=up;el.onpointercancel=up;el.onwheel=e=>{e.preventDefault();vis*=e.deltaY>0?1.1:.9;redraw()}}
+function msg(t,e){$('msg').innerHTML='<span class="'+(e?'e':'')+'">'+t+'</span>';setTimeout(()=>$('msg').innerHTML='',2600)}
+const curP=()=>ot=='market'?P[sel].p:g('pr');
+function onP(){if(g('am')>0)$('to').value=fix(g('am')*curP(),2)}
+function onA(){$('to').value=g('am')>0?fix(g('am')*curP(),2):''}
+function onT(){const p=curP();$('am').value=p>0&&g('to')>0?fix(flq(g('to')/p),cc(sel)[5]):''}
+function stp(d){const t=Math.pow(10,-cc(sel)[4]);$('pr').value=fix(Math.max(t,(g('pr')||P[sel].p)+d*t),cc(sel)[4]);onP()}
+function pct(f){const p=curP();if(!(p>0))return;const qd=cc(sel)[5],qn=flq(side=='b'?availU()*f/p:availC(sel)*f);$('am').value=qn>0?fix(qn,qd):'';$('to').value=qn>0?fix(qn*p,2):''}
+function submit(){const r=place({coin:sel,side,type:ot,qty:flq(g('am')),price:ot=='market'?0:g('pr'),stop:ot=='stop'?g('st'):0});msg(r.e||r.m,!!r.e);if(!r.e)draw()}
+function cnl(id){cancel(id);msg('Ордер отменён');draw()}
+function setSide(s){side=s;draw()}function setOt(t){ot=t;draw()}
+function dep(){msg(deposit()?'Баланс пополнен на 50 USDT':'Пополнение доступно, когда USDT почти закончились',!1);draw()}
+function pick(s){sel=s;v='t';off=0;cur=null;draw();loadK()}
+function setIv(i){iv=i;off=0;vis=70;draw();loadK()}
+function go(x){v=x;draw()}
+function resetAll(){if(!window._r){window._r=1;msg('Нажми ещё раз для сброса аккаунта');setTimeout(()=>window._r=0,3000)}else{S=Object.assign(newS(),{rate:S.rate});save();window._r=0;msg('Аккаунт сброшен');draw()}}
+function mkList(){const L=C.filter(c=>(flt=='all'||flt=='vol'||(flt=='up'?P[c[0]].ch>=0:P[c[0]].ch<0))&&(c[0]+c[1]).toLowerCase().includes(q.toLowerCase()));if(flt=='vol')L.sort((a,b)=>P[b[0]].vq-P[a[0]].vq);
+return L.map(c=>{const x=P[c[0]];return '<div class="li row" onclick="pick(\''+c[0]+'\')"><div class="ic" style="background:'+c[3]+'">'+c[0][0]+'</div><div style="flex:1"><b style="font-size:16px">'+c[0]+'</b><span class="mut">/USDT</span><div class="s">Объём '+fv(x.vq)+'</div></div><div style="text-align:right;flex:1"><b style="font-size:15px">'+pfs(x.p,c[0])+'</b><div class="s">≈ '+nf(x.p*S.rate,x.p*S.rate>100?0:2)+' ₽</div></div><span class="pill '+cl(x.ch)+'">'+pc(x.ch)+'</span></div>'}).join('')||'<div class="mut li">Ничего не найдено</div>'}
+function obHtml(){const x=P[sel],d=cc(sel)[4],qd=cc(sel)[5];let A,B;
+if(OB&&OB.s==sel){A=OB.a;B=OB.b}else{A=[];B=[];for(let i=1;i<=7;i++){A.push([x.p*(1+i*.0003),.2+Math.random()*2]);B.push([x.p*(1-i*.0003),.2+Math.random()*2])}}
+const row=(a,c)=>'<div class="ob row" onclick="fillPr('+a[0]+')"><span class="'+c+'">'+nf(a[0],d)+'</span><span>'+nf(a[1],Math.min(qd+2,5))+'</span></div>';
+return '<div class="row s" style="margin-bottom:4px"><span>Цена</span><span>Кол-во</span></div>'+A.slice(0,7).reverse().map(a=>row(a,'dn')).join('')+'<div class="obm '+cl(x.ch)+'">'+nf(x.p,d)+'</div><div class="s" style="margin-bottom:4px">≈ '+nf(x.p*S.rate,0)+' ₽</div>'+B.slice(0,7).map(a=>row(a,'up')).join('')}
+function fillPr(p){if($('pr')){$('pr').value=fix(p,cc(sel)[4]);onP()}}
+function ordersHtml(){const L=S.orders.filter(o=>!onlyP||o.coin==sel).slice().reverse();
+return L.map(o=>'<div class="oc"><div class="row"><div><b>'+o.coin+'/USDT</b> <span class="tag '+(o.side=='b'?'up':'dn')+'">'+TN[o.type]+' · '+(o.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(o.t).toLocaleString('ru-RU')+(o.type=='stop'?(o.trig?' · стоп сработал':' · ожидает стоп'):'')+'</div></div><button onclick="cnl('+o.id+')">Отменить</button></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(o.price,o.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(o.qty,cc(o.coin)[5])+'</span></div><div>'+(o.type=='stop'?'Стоп<br><span class="tx">'+pfs(o.stop,o.coin):'Сумма<br><span class="tx">'+nf(o.qty*o.price))+'</span></div></div></div>').join('')||'<div class="s li">Нет открытых ордеров</div>'}
+function histHtml(){const L=S.hist.filter(h=>!onlyP||h.coin==sel).slice(0,30);
+return L.map(h=>'<div class="oc"><div class="row"><div><b>'+h.coin+'/USDT</b> <span class="tag '+(h.side=='b'?'up':'dn')+'">'+TN[h.type]+' · '+(h.side=='b'?'Покупка':'Продажа')+'</span><div class="s">'+new Date(h.t).toLocaleString('ru-RU')+'</div></div><span class="s">Исполнен</span></div><div class="g3 s"><div>Цена<br><span class="tx">'+pfs(h.price,h.coin)+'</span></div><div>Кол-во<br><span class="tx">'+nf(h.qty,cc(h.coin)[5])+'</span></div><div>Сумма<br><span class="tx">'+nf(h.tot)+'</span></div></div><div class="s" style="margin-top:4px">Комиссия: '+(h.fa=='USDT'?nf(h.fee,4):nf(h.fee,8))+' '+h.fa+(h.pnl!==undefined?' · PnL: <span class="'+cl(h.pnl)+'">'+(h.pnl>=0?'+':'')+nf(h.pnl)+' USDT</span>':'')+'</div></div>').join('')||'<div class="s li">История пуста</div>'}
+const availTxt=()=>side=='b'?nf(availU())+' USDT':nf(availC(sel),cc(sel)[5])+' '+sel;
+function upd(){if(v=='m')$('lst').innerHTML=mkList();else if(v=='t'){const x=P[sel],d=cc(sel)[4];$('px').textContent=nf(x.p,d);$('px').className='big '+cl(x.ch);$('pr2').textContent='≈ '+nf(x.p*S.rate,x.p*S.rate>100?0:2)+' ₽';$('chg').textContent=pc(x.ch);$('chg').className=cl(x.ch);$('hi').textContent=nf(x.hi,d);$('lo').textContent=nf(x.lo,d);$('vb').textContent=fv(x.vb||0);$('vq').textContent=fv(x.vq);redraw();$('ob').innerHTML=obHtml();$('av').textContent=availTxt();$('ol').innerHTML=tab=='o'?ordersHtml():histHtml();$('oc').textContent='Ордера ('+S.orders.filter(o=>!onlyP||o.coin==sel).length+')'}else if(v=='w')draw()}
+async function tick(){if(busy)return;busy=1;try{n++;if(live||n%8==1)await pull();if(!live)demoTick();if(live&&!wasLive){wasLive=true;await loadK()}await tickK();const f=match();if(f.length){msg('Исполнен ордер: '+f.map(o=>o.coin+' '+(o.side=='b'?'покупка':'продажа')).join(', '));if(v!='t')draw()}upd()}catch(e){}busy=0}
+const TIPS=[['Свечи','Каждая свеча — период времени. Тело: цена открытия и закрытия, линии: максимум и минимум. Зелёная — цена выросла, красная — упала. Столбики внизу — объём торгов.'],['MA (скользящая средняя)','Линии на графике: средняя цена за последние 7, 25 и 99 свечей. Помогают увидеть тренд.'],['Рыночный ордер','Сделка сразу по текущей цене.'],['Лимитный ордер','Купить не дороже или продать не дешевле заданной цены. Сумма резервируется, пока ордер не исполнен или не отменён.'],['Стоп-лимит','Две цены: стоп (когда сработать) и лимит (по какой цене выставить ордер). Продажа: срабатывает при падении до стопа. Покупка: при росте до стопа.'],['Комиссия','0,1% с каждой сделки: при покупке удерживается в монете, при продаже в USDT.'],['Средняя цена','Сколько в среднем ты заплатил за одну монету, с учётом комиссии.'],['PnL','Прибыль или убыток: текущая стоимость минус вложенное.'],['Стакан','Заявки других трейдеров: красные на продажу, зелёные на покупку.'],['FOMO','Страх упустить рост: покупка на пике из-за ажиотажа. Частая ошибка новичков.']];
+function draw(){let h='<div class="top"><b>CryptoX</b><span class="s" onclick="msg(live?\'Данные Binance в реальном времени\':\'Нет доступа к бирже: цены симулируются\')">'+(live?'● Live':'● Demo')+'</span></div>';
+if(v=='m'){h+='<input placeholder="Поиск монеты" value="'+q+'" oninput="q=this.value;$(\'lst\').innerHTML=mkList()"><div class="tf">'+[['all','Все'],['up','Рост'],['dn','Падение'],['vol','Объём']].map(t=>'<button class="'+(flt==t[0]?'on':'')+'" onclick="flt=\''+t[0]+'\';draw()">'+t[1]+'</button>').join('')+'</div><div class="row s li" style="padding:6px 0"><span style="flex:2">Пара / Объём</span><span style="flex:1;text-align:right">Цена</span><span style="min-width:76px;text-align:center">24ч</span></div><div id="lst">'+mkList()+'</div>'}
+if(v=='t'){const x=P[sel],c=cc(sel),d=c[4],sb=side=='b',od=S.orders.filter(o=>!onlyP||o.coin==sel).length;
+h+='<div class="row"><select class="pair" onchange="pick(this.value)">'+C.map(k=>'<option value="'+k[0]+'"'+(k[0]==sel?' selected':'')+'>'+k[0]+'/USDT ▾</option>').join('')+'</select><span id="chg" class="'+cl(x.ch)+'">'+pc(x.ch)+'</span></div>'+
+'<div class="row" style="align-items:flex-start"><div><div class="big '+cl(x.ch)+'" id="px">'+nf(x.p,d)+'</div><div class="s" id="pr2">≈ '+nf(x.p*S.rate,x.p*S.rate>100?0:2)+' ₽</div></div><div class="s" style="text-align:right;line-height:1.6">Макс 24ч <span class="tx" id="hi">'+nf(x.hi,d)+'</span><br>Мин 24ч <span class="tx" id="lo">'+nf(x.lo,d)+'</span><br>Объём <span class="tx" id="vb">'+fv(x.vb||0)+'</span> '+sel+' · <span class="tx" id="vq">'+fv(x.vq)+'</span></div></div>'+
+'<div class="tf">'+Object.keys(IV).map(i=>'<button class="'+(iv==i?'on':'')+'" onclick="setIv(\''+i+'\')">'+i+'</button>').join('')+'<span style="flex:1"></span><button class="'+(ct=='c'?'on':'')+'" onclick="ct=\'c\';redraw();draw()">Свечи</button><button class="'+(ct=='l'?'on':'')+'" onclick="ct=\'l\';redraw();draw()">Линия</button><button onclick="off=0;vis=70;cur=null;redraw()">⟲</button></div><div id="chart"></div>'+
+'<div class="cols"><div><div class="sd"><button class="b '+(sb?'on':'')+'" onclick="setSide(\'b\')">Купить</button><button class="s2 '+(!sb?'on':'')+'" onclick="setSide(\'s\')">Продать</button></div>'+
+'<select onchange="setOt(this.value)">'+Object.keys(TN).map(t=>'<option value="'+t+'"'+(t==ot?' selected':'')+'>'+TN[t]+'</option>').join('')+'</select>'+
+(ot=='stop'?'<div class="fl"><input id="st" type="number" inputmode="decimal" placeholder="Стоп-цена"></div>':'')+
+(ot=='market'?'<div class="fl"><input value="Рыночная цена" disabled></div>':'<div class="fl"><button onclick="stp(-1)">−</button><input id="pr" type="number" inputmode="decimal" placeholder="Цена" value="'+fix(x.p,d)+'" oninput="onP()"><button onclick="stp(1)">+</button></div>')+
+'<div class="fl"><input id="am" type="number" inputmode="decimal" placeholder="Количество" oninput="onA()"><span>'+sel+'</span></div><div class="g4"><button onclick="pct(.25)">25%</button><button onclick="pct(.5)">50%</button><button onclick="pct(.75)">75%</button><button onclick="pct(1)">100%</button></div>'+
+'<div class="fl"><input id="to" type="number" inputmode="decimal" placeholder="Сумма" oninput="onT()"><span>USDT</span></div>'+
+'<div class="row s" style="margin-top:6px"><span>Доступно</span><span class="tx" id="av">'+availTxt()+'</span></div><div class="row s"><span>Комиссия</span><span class="tx">0,1%</span></div><button class="go '+(sb?'b':'s2')+'" onclick="submit()">'+(sb?'Купить ':'Продать ')+sel+'</button></div><div id="ob">'+obHtml()+'</div></div>'+
+'<div class="tb"><button id="oc" class="'+(tab=='o'?'on':'')+'" onclick="tab=\'o\';draw()">Ордера ('+od+')</button><button class="'+(tab=='h'?'on':'')+'" onclick="tab=\'h\';draw()">История</button></div><div class="s" style="padding:8px 0" onclick="onlyP=!onlyP;draw()">'+(onlyP?'☑':'☐')+' Только '+sel+'/USDT</div><div id="ol">'+(tab=='o'?ordersHtml():histHtml())+'</div>'}
+if(v=='w'){const e=eq(),inv=100+S.refills*50,pn=e-inv,rl=S.hist.reduce((a,x)=>a+(x.pnl||0),0),lk=lockU();
+h+='<div class="card"><div class="s">Оценочный баланс</div><div class="big">'+nf(e)+' <span style="font-size:16px">USDT</span></div><div class="s">≈ '+nf(e*S.rate,0)+' ₽</div><div class="'+cl(pn)+'" style="margin-top:6px">'+(pn>=0?'+':'')+nf(pn)+' USDT ('+pc(pn/inv*100)+')</div><div class="s" style="margin-top:4px">Реализованный PnL: <span class="'+cl(rl)+'">'+(rl>=0?'+':'')+nf(rl)+' USDT</span></div></div><button class="ac" onclick="dep()">Пополнить</button>'+
+'<div style="margin-top:14px"><b>Активы</b></div><div class="li row"><div class="ic" style="background:#26a17b">₮</div><div style="flex:1"><b>USDT</b><div class="s">В ордерах: '+nf(lk)+'</div></div><div style="text-align:right"><b>'+nf(S.cash)+'</b><div class="s">≈ '+nf(S.cash*S.rate,0)+' ₽</div></div></div>'+
+C.filter(c=>(S.hold[c[0]]||0)>0).map(c=>{const k=c[0],qn=S.hold[k],val=qn*P[k].p,p=val-S.cost[k];return '<div class="li row" onclick="pick(\''+k+'\')"><div class="ic" style="background:'+c[3]+'">'+k[0]+'</div><div style="flex:1"><b>'+k+'</b><div class="s">'+nf(qn,8)+'</div><div class="s">Ср. цена '+pfs(S.cost[k]/qn,k)+'</div></div><div style="text-align:right"><b>'+nf(val)+' USDT</b><div class="s '+cl(p)+'">'+(p>=0?'+':'')+nf(p)+' ('+pc(p/S.cost[k]*100)+')</div></div></div>'}).join('')}
+if(v=='l')h+=TIPS.map(t=>'<div class="li"><b>'+t[0]+'</b><div class="mut" style="font-size:14px;margin-top:3px">'+t[1]+'</div></div>').join('')+'<button style="width:100%;margin-top:14px" onclick="resetAll()">Сбросить аккаунт</button>';
+$('app').innerHTML=h;$('nav').innerHTML=[['m','Рынки'],['t','Торговля'],['w','Активы'],['l','Учёба']].map(t=>'<button class="'+(v==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>').join('');
+if(v=='t'){redraw();bindChart()}}
+draw();setInterval(tick,2500);tick();
+</script></body></html>
